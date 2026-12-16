@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ITU Learn Learning Management System">
+  <title>ITU Learn | Learning Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="authView" class="auth-shell">
+    <div class="auth-brand">
+      <div class="brand-mark">IU</div>
+      <div><strong>ITU Learn</strong><span>Information Technology University</span></div>
+    </div>
+    <div class="auth-card">
+      <div class="eyebrow">YOUR CAMPUS, CONNECTED</div>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="muted" id="authSubtitle">Sign in to continue to your learning space.</p>
+      <form id="authForm">
+        <div id="nameField" class="field hidden">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">University email</label>
+          <input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary full" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch"><span id="switchText">New to ITU Learn?</span> <button id="switchMode" class="text-button" type="button">Create an account</button></p>
+      <p id="authMessage" class="form-message" role="status"></p>
+    </div>
+    <p class="auth-foot">A student developed academic project for ITU.</p>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark">IU</div>
+        <div><strong>ITU Learn</strong><span>Learning portal</span></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-link" data-page="courses"><span class="nav-icon">▤</span> Courses</button>
+        <button class="nav-link" data-page="assignments"><span class="nav-icon">✓</span> Assignments</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Keep learning</strong><p>Your next achievement starts with one small step.</p></div>
+        <button id="logoutBtn" class="nav-link logout"><span class="nav-icon">↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Dashboard</strong></div>
+        <div class="top-user"><div class="avatar" id="userAvatar">S</div><div><strong id="userName">Student</strong><span>ITU Community</span></div></div>
+      </header>
+      <div class="content">
+        <section id="dashboardPage" class="page">
+          <div class="welcome-row">
+            <div><div class="eyebrow">ITU LEARNING PORTAL</div><h1 id="welcomeTitle">Good to see you</h1><p class="muted">Here is what is happening in your learning space.</p></div>
+            <div class="date-chip" id="todayDate"></div>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total courses</span><span class="stat-symbol purple">▤</span></div><strong id="courseCount">0</strong><small>Available in your portal</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Assignments</span><span class="stat-symbol orange">▣</span></div><strong id="assignmentCount">0</strong><small>Across all courses</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-symbol green">✓</span></div><strong id="completedCount">0</strong><small>Assignments completed</small></article>
+          </div>
+          <div class="section-heading"><div><h2>Your courses</h2><p class="muted">Continue exploring your enrolled subjects.</p></div><button class="btn btn-light" data-go="courses">View all courses <span>↗</span></button></div>
+          <div id="dashboardCourses" class="course-grid"></div>
+          <div class="section-heading upcoming-heading"><div><h2>Upcoming assignments</h2><p class="muted">Keep track of your academic deadlines.</p></div><button class="btn btn-light" data-go="assignments">View assignments <span>↗</span></button></div>
+          <div id="dashboardAssignments" class="assignment-list"></div>
+        </section>
+
+        <section id="coursesPage" class="page hidden">
+          <div class="page-heading"><div><div class="eyebrow">LEARNING MATERIAL</div><h1>Courses</h1><p class="muted">Explore and manage ITU courses.</p></div><button id="addCourseBtn" class="btn btn-primary">＋ Add course</button></div>
+          <div id="coursesGrid" class="course-grid"></div>
+        </section>
+
+        <section id="assignmentsPage" class="page hidden">
+          <div class="page-heading"><div><div class="eyebrow">STAY ON TRACK</div><h1>Assignments</h1><p class="muted">Review deadlines and update your progress.</p></div><button id="addAssignmentBtn" class="btn btn-primary">＋ Add assignment</button></div>
+          <div class="filter-row"><span class="filter-label">YOUR TASKS</span><select id="assignmentFilter"><option value="all">All assignments</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+          <div id="assignmentsList" class="assignment-list"></div>
+        </section>
+
+        <section id="courseDetailPage" class="page hidden">
+          <button id="backCourses" class="back-link">← Back to courses</button>
+          <div id="courseDetail"></div>
+        </section>
+      </div>
+      <footer class="footer">ITU Learn <span>•</span> Student developed project</footer>
+    </main>
+  </div>
+
+  <dialog id="courseDialog" class="modal">
+    <form id="courseForm" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">COURSE MANAGEMENT</div><h2>Add a course</h2></div><button class="close-btn" type="button" data-close="courseDialog">×</button></div>
+      <label>Course name<input id="courseName" required placeholder="e.g. Artificial Intelligence"></label>
+      <label>Course code<input id="courseCode" required placeholder="e.g. CS301"></label>
+      <label>Instructor name<input id="instructorName" required placeholder="Instructor name"></label>
+      <label>Description<textarea id="courseDescription" rows="3" required placeholder="Brief course description"></textarea></label>
+      <div class="modal-actions"><button class="btn btn-light" type="button" data-close="courseDialog">Cancel</button><button class="btn btn-primary" type="submit">Save course</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="assignmentDialog" class="modal">
+    <form id="assignmentForm" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">ASSIGNMENT MANAGEMENT</div><h2>Create an assignment</h2></div><button class="close-btn" type="button" data-close="assignmentDialog">×</button></div>
+      <label>Assignment title<input id="assignmentTitle" required placeholder="e.g. Project proposal"></label>
+      <label>Course<select id="assignmentCourse" required></select></label>
+      <label>Description<textarea id="assignmentDescription" rows="3" required placeholder="What needs to be completed?"></textarea></label>
+      <label>Deadline<input id="assignmentDeadline" type="date" required></label>
+      <div class="modal-actions"><button class="btn btn-light" type="button" data-close="assignmentDialog">Cancel</button><button class="btn btn-primary" type="submit">Save assignment</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
